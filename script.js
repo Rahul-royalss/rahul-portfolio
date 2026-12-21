@@ -27,3 +27,13 @@
     sections.forEach(section => nav.observe(section));
   }
 })();
+
+(() => {
+  const buttons = [...document.querySelectorAll('.case-filters button')];
+  const cards = [...document.querySelectorAll('.case-card')];
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    cards.forEach(card => { card.hidden = filter !== 'All' && card.dataset.category !== filter; });
+  }));
+})();
